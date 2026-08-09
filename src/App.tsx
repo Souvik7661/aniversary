@@ -7,7 +7,6 @@ import { OurBeginning } from './components/OurBeginning';
 import { TimelineSection } from './components/TimelineSection';
 import { MemoryGuessingGame } from './components/MemoryGuessingGame';
 import { UniverseGallery } from './components/UniverseGallery';
-import { SoundtrackSection } from './components/SoundtrackSection';
 import { ThingsIDontSayEnough } from './components/ThingsIDontSayEnough';
 import { QuizSection } from './components/QuizSection';
 import { InsideJokesSection } from './components/InsideJokesSection';
@@ -46,7 +45,6 @@ export function App() {
           <TimelineSection />
           <MemoryGuessingGame />
           <UniverseGallery />
-          <SoundtrackSection />
           <ThingsIDontSayEnough />
           <QuizSection />
           <InsideJokesSection />

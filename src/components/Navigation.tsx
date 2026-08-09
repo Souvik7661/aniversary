@@ -14,12 +14,11 @@ const navSections: NavSection[] = [
   { id: 'timeline', number: '03', label: 'Timeline' },
   { id: 'memories', number: '04', label: 'Memories' },
   { id: 'universe', number: '05', label: 'Universe' },
-  { id: 'soundtrack', number: '06', label: 'Playlist' },
-  { id: 'gratitude', number: '07', label: 'Gratitude' },
-  { id: 'quiz', number: '08', label: 'Test' },
-  { id: 'jokes', number: '09', label: 'Inside Jokes' },
-  { id: 'letter', number: '10', label: 'Letter' },
-  { id: 'forever', number: '11', label: 'Forever' },
+  { id: 'gratitude', number: '06', label: 'Gratitude' },
+  { id: 'quiz', number: '07', label: 'Test' },
+  { id: 'jokes', number: '08', label: 'Inside Jokes' },
+  { id: 'letter', number: '09', label: 'Letter' },
+  { id: 'forever', number: '10', label: 'Forever' },
 ];
 
 export const Navigation: React.FC = () => {

@@ -1,70 +1,80 @@
 class AmbientAudioSynth {
-  private ctx: AudioContext | null = null;
+  private audio: HTMLAudioElement | null = null;
   private isPlaying: boolean = false;
+  private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private intervalId: number | null = null;
+  private targetVolume: number = 0.20; // Low soothing & romantic volume (20%)
+  private fadeInterval: number | null = null;
 
-  private notes = [
-    261.63, // C4
-    329.63, // E4
-    392.00, // G4
-    493.88, // B4
-    523.25, // C5
-    659.25, // E5
-    783.99, // G5
-  ];
+  constructor() {
+    this.initAudio();
+  }
+
+  private initAudio() {
+    if (typeof window !== 'undefined' && !this.audio) {
+      this.audio = new Audio('/music/background.mp3');
+      this.audio.loop = true;
+      this.audio.volume = this.targetVolume;
+    }
+  }
 
   public init() {
-    if (this.ctx) return;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    this.ctx = new AudioCtx();
-    this.masterGain = this.ctx.createGain();
-    this.masterGain.gain.setValueAtTime(0.12, this.ctx.currentTime);
-    this.masterGain.connect(this.ctx.destination);
+    this.initAudio();
   }
 
   public start() {
-    this.init();
-    if (!this.ctx || this.isPlaying) return;
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+    this.initAudio();
+    if (!this.audio) return;
+
+    if (this.fadeInterval !== null) {
+      clearInterval(this.fadeInterval);
+      this.fadeInterval = null;
     }
-    this.isPlaying = true;
-    this.playAmbientArpeggio();
+
+    this.audio.volume = 0;
+    const playPromise = this.audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          this.isPlaying = true;
+          this.fadeIn();
+        })
+        .catch((err) => {
+          console.warn("Background audio playback requires user interaction:", err);
+          this.isPlaying = false;
+        });
+    }
   }
 
-  private playAmbientArpeggio() {
-    let noteIndex = 0;
-    this.intervalId = window.setInterval(() => {
-      if (!this.isPlaying || !this.ctx || !this.masterGain) return;
+  private fadeIn() {
+    if (!this.audio) return;
+    let currentVol = 0;
+    const target = this.targetVolume;
+    const step = 0.01;
 
-      const freq = this.notes[noteIndex % this.notes.length];
-      const osc = this.ctx.createOscillator();
-      const noteGain = this.ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-
-      const now = this.ctx.currentTime;
-      noteGain.gain.setValueAtTime(0.001, now);
-      noteGain.gain.exponentialRampToValueAtTime(0.08, now + 0.8);
-      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.5);
-
-      osc.connect(noteGain);
-      noteGain.connect(this.masterGain);
-
-      osc.start(now);
-      osc.stop(now + 3.6);
-
-      noteIndex = (noteIndex + 1) % this.notes.length;
-    }, 1800);
+    this.fadeInterval = window.setInterval(() => {
+      if (!this.audio) return;
+      currentVol += step;
+      if (currentVol >= target) {
+        this.audio.volume = target;
+        if (this.fadeInterval !== null) {
+          clearInterval(this.fadeInterval);
+          this.fadeInterval = null;
+        }
+      } else {
+        this.audio.volume = currentVol;
+      }
+    }, 50);
   }
 
   public stop() {
+    if (this.audio) {
+      this.audio.pause();
+    }
     this.isPlaying = false;
-    if (this.intervalId !== null) {
-      clearInterval(this.intervalId);
-      this.intervalId = null;
+    if (this.fadeInterval !== null) {
+      clearInterval(this.fadeInterval);
+      this.fadeInterval = null;
     }
   }
 
@@ -78,27 +88,43 @@ class AmbientAudioSynth {
     }
   }
 
-  public playTone(freq: number) {
-    this.init();
-    if (!this.ctx || !this.masterGain) return;
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+  public setVolume(vol: number) {
+    this.targetVolume = Math.max(0, Math.min(1, vol));
+    if (this.audio) {
+      this.audio.volume = this.targetVolume;
     }
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+  }
 
-    const now = this.ctx.currentTime;
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.1, now + 0.1);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+  public playTone(freq: number) {
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!this.ctx) {
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        this.masterGain.connect(this.ctx.destination);
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
 
-    osc.connect(gain);
-    gain.connect(this.masterGain);
+      const now = this.ctx.currentTime;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.05, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
 
-    osc.start(now);
-    osc.stop(now + 1.3);
+      osc.connect(gain);
+      if (this.masterGain) gain.connect(this.masterGain);
+
+      osc.start(now);
+      osc.stop(now + 0.9);
+    } catch {
+      // Ignore audio context errors for SFX
+    }
   }
 
   public getIsPlaying(): boolean {
