@@ -20,13 +20,13 @@ export const OurBeginning: React.FC = () => {
   };
 
   return (
-    <section id="beginning" className="relative py-24 px-6 md:px-12 lg:px-20 bg-[#0D0A0C] overflow-hidden">
+    <section id="beginning" className="relative py-16 sm:py-24 px-4 sm:px-8 md:px-12 lg:px-20 bg-[#0D0A0C] overflow-hidden">
       {/* Background Subtle Accent Glow */}
       <div className="absolute top-1/2 left-0 w-96 h-96 rounded-full bg-[#721226]/10 blur-[130px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto space-y-16">
+      <div className="max-w-6xl mx-auto space-y-12 sm:space-y-16">
         {/* Section Header */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
+        <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ export const OurBeginning: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.1 }}
-            className="font-serif-luxury text-4xl md:text-6xl font-bold text-[#F7F2F4] tracking-tight"
+            className="font-serif-luxury text-3xl sm:text-5xl md:text-6xl font-bold text-[#F7F2F4] tracking-tight"
           >
             {beginning.heading}
           </motion.h2>
@@ -53,7 +53,7 @@ export const OurBeginning: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="font-serif-luxury text-xl md:text-2xl italic text-[#A3969E] leading-relaxed"
+            className="font-serif-luxury text-lg sm:text-xl md:text-2xl italic text-[#A3969E] leading-relaxed"
           >
             "{beginning.leadText}"
           </motion.p>

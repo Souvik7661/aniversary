@@ -15,11 +15,22 @@
     --text-muted: #A3969E;
   }
 
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--bg-dark);
     color: var(--text-light);
     font-family: 'Figtree', 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+    touch-action: manipulation;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, a {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, .font-serif-luxury {

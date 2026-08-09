@@ -17,12 +17,12 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex flex-col justify-between pt-24 pb-12 px-6 md:px-12 lg:px-20 overflow-hidden bg-[#080808]"
+      className="relative min-h-screen w-full flex flex-col justify-between pt-20 sm:pt-24 pb-10 sm:pb-12 px-4 sm:px-8 md:px-12 lg:px-20 overflow-hidden bg-[#080808]"
     >
       {/* Background Dynamic Radial Lights */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full blur-[150px] transition-all duration-1000 opacity-25"
+          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] sm:w-[800px] h-[500px] sm:h-[800px] rounded-full blur-[120px] sm:blur-[150px] transition-all duration-1000 opacity-25"
           style={{
             background:
               activeBgIndex === 0
@@ -37,16 +37,16 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Top Controls Bar: Visual Switcher & Status Dot */}
-      <div className="relative z-10 w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-[#721226]/20">
+      <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#721226]/20">
         {/* Background Visual Switcher */}
-        <div className="flex items-center gap-4 text-xs font-mono tracking-wider">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[10px] sm:text-xs font-mono tracking-wider">
           {bgModes.map((mode) => (
             <button
               key={mode.id}
               onClick={() => setActiveBgIndex(mode.id)}
-              className={`transition-all duration-300 ${
+              className={`px-2 py-1 rounded-full transition-all duration-300 ${
                 activeBgIndex === mode.id
-                  ? 'text-[#F598F2] opacity-100 font-bold underline underline-offset-4 decoration-[#721226]'
+                  ? 'text-[#F598F2] opacity-100 font-bold bg-[#721226]/30 border border-[#F598F2]/30'
                   : 'text-gray-400 opacity-60 hover:opacity-100'
               }`}
             >
@@ -56,35 +56,35 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Pulsing Status Dot */}
-        <div className="flex items-center gap-3">
-          <span className="relative flex h-3 w-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
             <span
               className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
               style={{ backgroundColor: bgModes[activeBgIndex].color }}
             />
             <span
-              className="relative inline-flex rounded-full h-3 w-3"
+              className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3"
               style={{ backgroundColor: bgModes[activeBgIndex].color }}
             />
           </span>
-          <span className="text-xs font-mono text-[#F7F2F4]/80 tracking-widest uppercase">
-            Forever & Always Connected
+          <span className="text-[10px] sm:text-xs font-mono text-[#F7F2F4]/80 tracking-widest uppercase">
+            Forever Connected
           </span>
         </div>
       </div>
 
       {/* Main Hero Grid Content */}
-      <div className="relative z-10 my-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-8 pb-12">
+      <div className="relative z-10 my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-6 pb-8">
         {/* Left Column: Dramatic Typography */}
-        <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+        <div className="lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-2.5"
           >
-            <Sparkles className="w-4 h-4 text-[#F598F2]" />
-            <span className="text-xs font-mono tracking-[0.3em] uppercase text-[#F598F2] font-semibold">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F598F2]" />
+            <span className="text-[11px] sm:text-xs font-mono tracking-[0.25em] uppercase text-[#F598F2] font-semibold">
               {hero.subtitle}
             </span>
           </motion.div>
@@ -93,7 +93,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.2 }}
-            className="font-serif-luxury text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#F7F2F4] leading-[0.95]"
+            className="font-serif-luxury text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-[#F7F2F4] leading-[0.95]"
           >
             OUR STORY
           </motion.h1>
@@ -103,7 +103,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="space-y-2 pt-2 border-l-2 border-[#721226]/80 pl-6"
+            className="space-y-1.5 sm:space-y-2 pt-2 border-l-2 border-[#721226]/80 pl-4 sm:pl-6"
           >
             {hero.mainTextLines.map((line, idx) => (
               <motion.p
@@ -113,8 +113,8 @@ export const HeroSection: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.5 + idx * 0.15 }}
                 className={`font-cinzel tracking-wider uppercase ${
                   idx === 3
-                    ? 'text-2xl md:text-4xl text-[#F598F2] font-bold py-1'
-                    : 'text-xl md:text-3xl text-[#F7F2F4]/80'
+                    ? 'text-xl sm:text-3xl md:text-4xl text-[#F598F2] font-bold py-0.5 sm:py-1'
+                    : 'text-base sm:text-2xl md:text-3xl text-[#F7F2F4]/80'
                 }`}
               >
                 {line}
@@ -127,7 +127,7 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1 }}
-            className="font-serif-luxury text-xl md:text-2xl italic text-[#E8A5C8]/90 max-w-xl pt-4"
+            className="font-serif-luxury text-lg sm:text-xl md:text-2xl italic text-[#E8A5C8]/90 max-w-xl pt-2 sm:pt-4"
           >
             "{hero.quote}"
           </motion.p>
@@ -138,9 +138,9 @@ export const HeroSection: React.FC = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.4, delay: 0.4 }}
-          className="lg:col-span-5 flex justify-center lg:justify-end"
+          className="lg:col-span-5 flex justify-center lg:justify-end pt-4 lg:pt-0"
         >
-          <div className="relative group w-72 h-72 md:w-96 md:h-96">
+          <div className="relative group w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96">
             {/* Outer Glowing Rings */}
             <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#721226] via-[#F598F2]/30 to-[#E5C07B]/20 blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-700 animate-pulse-glow" />
             
@@ -159,9 +159,9 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Floating Heart Badge */}
-            <div className="absolute -bottom-2 -right-2 bg-[#0D0A0C]/90 backdrop-blur-md border border-[#F598F2]/40 rounded-full px-4 py-2 flex items-center gap-2 shadow-2xl">
-              <Heart className="w-4 h-4 text-[#F598F2] fill-[#F598F2]" />
-              <span className="font-mono text-xs font-bold text-[#F7F2F4]">4 YEARS</span>
+            <div className="absolute -bottom-1 -right-1 sm:-bottom-2 sm:-right-2 bg-[#0D0A0C]/90 backdrop-blur-md border border-[#F598F2]/40 rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2 shadow-2xl">
+              <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F598F2] fill-[#F598F2]" />
+              <span className="font-mono text-[11px] sm:text-xs font-bold text-[#F7F2F4]">4 YEARS</span>
             </div>
           </div>
         </motion.div>

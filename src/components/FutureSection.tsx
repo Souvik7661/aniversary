@@ -24,19 +24,19 @@ export const FutureSection: React.FC = () => {
   };
 
   return (
-    <section id="future" className="relative py-28 px-6 md:px-12 lg:px-20 bg-[#080808] overflow-hidden">
+    <section id="future" className="relative py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-20 bg-[#080808] overflow-hidden">
       {/* Background Ambient Glow */}
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] rounded-full bg-[#721226]/15 blur-[180px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto space-y-16 relative z-10">
+      <div className="max-w-6xl mx-auto space-y-12 sm:space-y-16 relative z-10">
         {/* Section Header */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
+        <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#721226]/20 border border-[#721226]/50 text-xs font-mono text-[#F598F2] uppercase tracking-widest"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#721226]/20 border border-[#721226]/50 text-xs font-mono text-[#F598F2] uppercase tracking-widest"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>OUR UNWRITTEN TOMORROWS</span>
@@ -47,7 +47,7 @@ export const FutureSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.1 }}
-            className="font-serif-luxury text-3xl md:text-5xl font-bold text-[#F7F2F4] tracking-tight uppercase"
+            className="font-serif-luxury text-2xl sm:text-4xl md:text-5xl font-bold text-[#F7F2F4] tracking-tight uppercase"
           >
             WE'VE WRITTEN FOUR CHAPTERS.
           </motion.h2>
@@ -57,7 +57,7 @@ export const FutureSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="font-cinzel text-xl md:text-3xl text-[#F598F2] font-semibold tracking-wider"
+            className="font-cinzel text-lg sm:text-2xl md:text-3xl text-[#F598F2] font-semibold tracking-wider leading-snug"
           >
             BUT I THINK THE BEST ONES ARE STILL WAITING FOR US.
           </motion.p>

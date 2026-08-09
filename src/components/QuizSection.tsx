@@ -55,11 +55,11 @@ export const QuizSection: React.FC = () => {
   const isHighScore = score >= 3;
 
   return (
-    <section id="quiz" className="relative py-28 px-6 md:px-12 lg:px-20 bg-[#0D0A0C] overflow-hidden">
+    <section id="quiz" className="relative py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-20 bg-[#0D0A0C] overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full bg-[#721226]/15 blur-[160px] pointer-events-none" />
 
-      <div className="max-w-3xl mx-auto space-y-12 relative z-10">
+      <div className="max-w-3xl mx-auto space-y-8 sm:space-y-12 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#721226]/20 border border-[#721226]/50 text-xs font-mono text-[#F598F2] uppercase tracking-widest">
@@ -67,16 +67,16 @@ export const QuizSection: React.FC = () => {
             <span>PLAYFUL QUIZ</span>
           </div>
 
-          <h2 className="font-serif-luxury text-4xl md:text-6xl font-bold text-[#F7F2F4] tracking-tight">
+          <h2 className="font-serif-luxury text-3xl sm:text-5xl md:text-6xl font-bold text-[#F7F2F4] tracking-tight">
             ONE LITTLE TEST...
           </h2>
-          <p className="font-serif-luxury text-lg italic text-[#A3969E]">
+          <p className="font-serif-luxury text-base sm:text-lg italic text-[#A3969E]">
             How well do you really know our four years together?
           </p>
         </div>
 
         {/* Quiz Body Container */}
-        <div className="bg-[#120B10] rounded-3xl border border-[#721226]/40 p-6 md:p-10 shadow-2xl space-y-8">
+        <div className="bg-[#120B10] rounded-3xl border border-[#721226]/40 p-5 sm:p-7 md:p-10 shadow-2xl space-y-6 sm:space-y-8">
           <AnimatePresence mode="wait">
             {!isFinished ? (
               <motion.div
@@ -85,23 +85,23 @@ export const QuizSection: React.FC = () => {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.5 }}
-                className="space-y-6"
+                className="space-y-5 sm:space-y-6"
               >
                 {/* Question Info Bar */}
-                <div className="flex items-center justify-between border-b border-[#721226]/20 pb-4">
-                  <span className="font-mono text-xs text-[#F598F2] uppercase tracking-widest font-semibold">
+                <div className="flex items-center justify-between border-b border-[#721226]/20 pb-3.5">
+                  <span className="font-mono text-[11px] sm:text-xs text-[#F598F2] uppercase tracking-widest font-semibold">
                     Question {currentQuestionIndex + 1} of {quizQuestions.length}
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1 sm:gap-1.5">
                     {quizQuestions.map((_, i) => (
                       <span
                         key={i}
-                        className={`w-2 h-2 rounded-full transition-all ${
+                        className={`h-2 rounded-full transition-all ${
                           i === currentQuestionIndex
-                            ? 'w-6 bg-[#F598F2]'
+                            ? 'w-5 sm:w-6 bg-[#F598F2]'
                             : i < currentQuestionIndex
-                            ? 'bg-[#721226]'
-                            : 'bg-gray-800'
+                            ? 'w-2 bg-[#721226]'
+                            : 'w-2 bg-gray-800'
                         }`}
                       />
                     ))}
@@ -109,12 +109,12 @@ export const QuizSection: React.FC = () => {
                 </div>
 
                 {/* Question Text */}
-                <h3 className="font-serif-luxury text-2xl md:text-3xl text-[#F7F2F4] font-bold">
+                <h3 className="font-serif-luxury text-xl sm:text-2xl md:text-3xl text-[#F7F2F4] font-bold leading-snug">
                   {currentQ.question}
                 </h3>
 
                 {/* Options List */}
-                <div className="space-y-3 pt-2">
+                <div className="space-y-2.5 sm:space-y-3 pt-1">
                   {currentQ.options.map((optionText, idx) => {
                     const isSelected = selectedOption === idx;
                     const isCorrect = idx === currentQ.correctIndex;
@@ -135,17 +135,17 @@ export const QuizSection: React.FC = () => {
                         key={idx}
                         onClick={() => handleSelectOption(idx)}
                         disabled={isAnswered}
-                        className={`w-full text-left p-4 rounded-xl border transition-all duration-300 font-sans text-sm md:text-base flex items-center justify-between group ${btnClass}`}
+                        className={`w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all duration-300 font-sans text-xs sm:text-sm md:text-base flex items-center justify-between group touch-manipulation ${btnClass}`}
                       >
-                        <span className="flex items-center gap-3">
-                          <span className="font-mono text-xs w-6 h-6 rounded-full bg-[#120B10] flex items-center justify-center border border-white/10 group-hover:border-[#F598F2]">
+                        <span className="flex items-center gap-2.5 sm:gap-3">
+                          <span className="font-mono text-xs w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#120B10] flex items-center justify-center border border-white/10 group-hover:border-[#F598F2] shrink-0">
                             {String.fromCharCode(65 + idx)}
                           </span>
                           <span>{optionText}</span>
                         </span>
 
-                        {isAnswered && isCorrect && <CheckCircle className="w-5 h-5 text-[#F598F2]" />}
-                        {isAnswered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-red-400" />}
+                        {isAnswered && isCorrect && <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#F598F2] shrink-0" />}
+                        {isAnswered && isSelected && !isCorrect && <XCircle className="w-4 h-4 sm:w-5 sm:h-5 text-red-400 shrink-0" />}
                       </button>
                     );
                   })}
